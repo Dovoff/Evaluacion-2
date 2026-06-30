@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aysén Vivo · Turismo sostenible en la Patagonia</title>
+
+  <!-- Tipografías: Fraunces (display, titulares), Public Sans (texto), IBM Plex Mono (datos/precios) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ======================= HEADER / NAV ======================= -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Navegación principal">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">⛰</span>
+        <span class="brand__name">Aysén Vivo</span>
+      </div>
+      <ul class="nav__links">
+        <li><a href="#catalogo">Experiencias</a></li>
+        <li><a href="#reserva">Reservar</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ======================= HERO ======================= -->
+    <section class="hero" id="inicio">
+      <!-- Líneas topográficas decorativas (motivo visual de fiordos/curvas de nivel de la Patagonia) -->
+      <svg class="hero__contours" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,420 C200,380 300,460 500,400 C700,340 800,440 1000,380 C1100,350 1150,390 1200,370" />
+        <path d="M0,460 C220,410 320,480 520,430 C720,380 820,470 1020,410 C1120,380 1160,420 1200,400" />
+        <path d="M0,340 C180,300 280,360 480,310 C680,260 780,350 980,300 C1080,275 1140,310 1200,295" />
+      </svg>
+      <div class="hero__content">
+        <p class="eyebrow">Coyhaique · Puerto Aysén · Chile Chico · Caleta Tortel · Cochrane</p>
+        <h1>Turismo que respeta el ritmo de la Patagonia</h1>
+        <p class="hero__lead">
+          Reserva experiencias de bajo impacto entre glaciares, fiordos y ríos: navegación, trekking,
+          pesca con mosca y cultura local de la Región de Aysén, con cupos limitados para cuidar el territorio.
+        </p>
+        <a class="btn btn--primary" href="#catalogo">Ver experiencias</a>
+      </div>
+    </section>
+
+    <!-- ======================= FILTROS ======================= -->
+    <section class="catalogo" id="catalogo">
+      <div class="section-heading">
+        <h2>Catálogo de experiencias</h2>
+        <p>Filtra por tipo de experiencia. Los cupos se actualizan en tiempo real al reservar.</p>
+      </div>
+
+      <!-- Barra de filtros: cada botón tiene data-categoria, usado por JS para filtrar el arreglo -->
+      <div class="filtros" role="group" aria-label="Filtrar experiencias por categoría">
+        <button class="filtro activo" data-categoria="Todos" type="button">Todos</button>
+        <button class="filtro" data-categoria="Navegación" type="button">Navegación</button>
+        <button class="filtro" data-categoria="Trekking" type="button">Trekking</button>
+        <button class="filtro" data-categoria="Pesca" type="button">Pesca</button>
+        <button class="filtro" data-categoria="Cultura" type="button">Cultura</button>
+      </div>
+
+      <!-- Contenedor donde JavaScript inyecta dinámicamente las tarjetas -->
+      <div class="grid-tarjetas" id="contenedor-experiencias" aria-live="polite">
+        <!-- Las tarjetas se generan en script.js -> renderExperiencias() -->
+      </div>
+    </section>
+
+    <!-- Divisor decorativo con el mismo motivo topográfico, marca el cambio de sección -->
+    <div class="divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+        <path d="M0,30 C150,10 300,50 450,28 C600,8 750,48 900,26 C1000,12 1100,30 1200,20" />
+      </svg>
+    </div>
+
+    <!-- ======================= FORMULARIO DE RESERVA ======================= -->
+    <section class="reserva" id="reserva">
+      <div class="section-heading">
+        <h2>Reserva tu experiencia</h2>
+        <p>Completa el formulario. Validamos los datos en tu navegador antes de confirmar el cupo.</p>
+      </div>
+
+      <form id="form-reserva" class="form-reserva" novalidate>
+
+        <!-- Nombre completo -->
+        <div class="campo">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Ej: María Soto Pérez">
+          <span class="error" id="error-nombre" role="alert"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="campo">
+          <label for="email">Correo electrónico</label>
+          <input type="text" id="email" name="email" autocomplete="email" placeholder="tu@correo.cl">
+          <span class="error" id="error-email" role="alert"></span>
+        </div>
+
+        <!-- Experiencia a reservar: el <select> se llena dinámicamente desde el arreglo "experiencias" -->
+        <div class="campo">
+          <label for="experiencia">Experiencia</label>
+          <select id="experiencia" name="experiencia">
+            <option value="">Selecciona una experiencia…</option>
+            <!-- Opciones generadas por JS -> poblarSelectExperiencias() -->
+          </select>
+          <span class="error" id="error-experiencia" role="alert"></span>
+        </div>
+
+        <!-- Número de personas: se valida contra cuposDisponibles de la experiencia elegida -->
+        <div class="campo">
+          <label for="personas">Número de personas</label>
+          <input type="number" id="personas" name="personas" min="1" placeholder="Ej: 2">
+          <span class="error" id="error-personas" role="alert"></span>
+        </div>
+
+        <!-- Fecha -->
+        <div class="campo">
+          <label for="fecha">Fecha de la salida</label>
+          <input type="date" id="fecha" name="fecha">
+          <span class="error" id="error-fecha" role="alert"></span>
+        </div>
+
+        <button class="btn btn--primary" type="submit">Confirmar reserva</button>
+
+        <!-- Mensaje de éxito, oculto por defecto, JS lo muestra con classList.toggle -->
+        <p class="mensaje-exito oculto" id="mensaje-exito" role="status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer" id="contacto">
+    <div class="footer__contenido">
+      <div>
+        <span class="brand__mark" aria-hidden="true">⛰</span>
+        <span class="brand__name">Aysén Vivo</span>
+        <p>Plataforma de turismo sostenible de la Región de Aysén, Patagonia chilena.</p>
+      </div>
+      <p class="footer__nota">Cupos limitados en cada salida para proteger los ecosistemas que visitamos.</p>
+    </div>
+  </footer>
+
+  <!-- El script va al final del body para asegurar que el DOM ya esté cargado -->
+  <script src="script.js"></script>
+</body>
+</html>
