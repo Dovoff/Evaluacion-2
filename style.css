@@ -1,0 +1,487 @@
+/* ===================================================================
+   AYSÉN VIVO — Hoja de estilos
+   Paleta inspirada en los fiordos y glaciares de la Región de Aysén:
+   tonos teal/glaciar como base, musgo y arcilla como acentos.
+   =================================================================== */
+
+:root {
+  /* --- Colores --- */
+  --color-ink: #15303A;        /* texto principal, casi negro azulado */
+  --color-glacier: #E7EFEC;    /* fondo general, blanco glaciar */
+  --color-river: #2F6F71;      /* acento primario (botones, enlaces) */
+  --color-river-dark: #1F4E50; /* hover del acento primario */
+  --color-moss: #51724B;       /* acento secundario (trekking, éxito) */
+  --color-clay: #B5651D;       /* acento de alerta / cupos bajos */
+  --color-stone: #C9C3B4;      /* bordes y líneas divisorias */
+  --color-card: #FFFFFF;       /* fondo de tarjetas */
+
+  /* --- Tipografía --- */
+  --font-display: "Fraunces", serif;
+  --font-body: "Public Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  /* --- Espaciado / forma --- */
+  --radius: 10px;
+  --max-width: 1180px;
+}
+
+/* ===================== RESET BÁSICO ===================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-glacier);
+  line-height: 1.55;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0 0 .4em 0;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 1em 0;
+}
+
+a {
+  color: var(--color-river);
+}
+
+/* Foco visible para accesibilidad de teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-river);
+  outline-offset: 2px;
+}
+
+/* ===================== UTILIDADES ===================== */
+
+/* Clase usada por JS para mostrar/ocultar elementos con classList.toggle */
+.oculto {
+  display: none !important;
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: .85em 1.6em;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color .2s ease, transform .15s ease;
+}
+
+.btn--primary {
+  background: var(--color-river);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--color-river-dark);
+  transform: translateY(-1px);
+}
+
+/* ===================== HEADER / NAV ===================== */
+.site-header {
+  background: var(--color-ink);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: .9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--color-glacier);
+}
+
+.brand__mark {
+  font-size: 1.3rem;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: .02em;
+}
+
+.nav__links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__links a {
+  color: var(--color-glacier);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: .95rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color .2s ease;
+}
+
+.nav__links a:hover {
+  border-color: var(--color-river);
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  position: relative;
+  background: linear-gradient(160deg, var(--color-ink) 0%, var(--color-river-dark) 100%);
+  color: var(--color-glacier);
+  overflow: hidden;
+  padding: 5.5rem 1.5rem 7rem;
+}
+
+/* Líneas topográficas SVG decorativas, ancladas al fondo del hero */
+.hero__contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__contours path {
+  fill: none;
+  stroke: rgba(231, 239, 236, 0.18);
+  stroke-width: 2;
+}
+
+.hero__content {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .75rem;
+  color: #A9C9C2;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.hero__lead {
+  font-size: 1.05rem;
+  color: #DCE7E3;
+  margin-bottom: 1.8rem;
+}
+
+/* Divisor decorativo entre secciones */
+.divider {
+  line-height: 0;
+  background: var(--color-glacier);
+}
+
+.divider svg {
+  width: 100%;
+  height: 40px;
+}
+
+.divider path {
+  fill: none;
+  stroke: var(--color-stone);
+  stroke-width: 2;
+}
+
+/* ===================== SECCIONES GENERALES ===================== */
+section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.section-heading {
+  max-width: 620px;
+  margin-bottom: 2rem;
+}
+
+.section-heading p {
+  color: #41595F;
+}
+
+/* ===================== FILTROS ===================== */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: 2.2rem;
+}
+
+.filtro {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: .9rem;
+  padding: .55em 1.2em;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-stone);
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.filtro:hover {
+  border-color: var(--color-river);
+}
+
+/* Clase "activo" la controla JS con classList.add/remove al hacer clic */
+.filtro.activo {
+  background: var(--color-river);
+  border-color: var(--color-river);
+  color: #fff;
+}
+
+/* ===================== GRID DE TARJETAS ===================== */
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta {
+  background: var(--color-card);
+  border: 1px solid var(--color-stone);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(21, 48, 58, 0.12);
+}
+
+.tarjeta__icono {
+  font-size: 1.8rem;
+}
+
+.tarjeta__categoria {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--color-river);
+  font-weight: 600;
+}
+
+.tarjeta__nombre {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.tarjeta__lugar {
+  font-size: .9rem;
+  color: #4B6168;
+  margin: 0;
+}
+
+.tarjeta__datos {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: .85rem;
+  margin: .3rem 0;
+}
+
+.tarjeta__precio {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* Distintivo visual cuando quedan pocos cupos (regla aplicada por JS) */
+.tarjeta__cupos {
+  color: var(--color-moss);
+}
+
+.tarjeta__cupos.cupos-bajos {
+  color: var(--color-clay);
+  font-weight: 600;
+}
+
+.tarjeta__descripcion {
+  font-size: .9rem;
+  color: #33474D;
+  margin: .2rem 0 .6rem;
+}
+
+.tarjeta__toggle {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--color-river);
+  font-weight: 600;
+  font-size: .85rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.tarjeta__toggle:hover {
+  text-decoration: underline;
+}
+
+/* ===================== FORMULARIO DE RESERVA ===================== */
+.form-reserva {
+  background: var(--color-card);
+  border: 1px solid var(--color-stone);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem 1.6rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+.campo input,
+.campo select {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: .65em .8em;
+  border-radius: 8px;
+  border: 1.5px solid var(--color-stone);
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--color-river);
+}
+
+/* Estado de error: la clase la añade JS con classList.add cuando un campo es inválido */
+.campo.campo--error input,
+.campo.campo--error select {
+  border-color: var(--color-clay);
+}
+
+.error {
+  min-height: 1.1em;
+  font-size: .8rem;
+  color: var(--color-clay);
+}
+
+.form-reserva .btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.mensaje-exito {
+  grid-column: 1 / -1;
+  background: #EAF2E7;
+  border: 1px solid var(--color-moss);
+  color: var(--color-moss);
+  padding: .9rem 1.1rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* ===================== FOOTER ===================== */
+.site-footer {
+  background: var(--color-ink);
+  color: var(--color-glacier);
+  padding: 2.5rem 1.5rem;
+}
+
+.footer__contenido {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.footer__contenido .brand__name {
+  margin-left: .4rem;
+}
+
+.footer__contenido p {
+  font-size: .85rem;
+  color: #A9C9C2;
+  margin-top: .5rem;
+}
+
+.footer__nota {
+  font-family: var(--font-mono);
+  font-size: .78rem;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 720px) {
+  .form-reserva {
+    grid-template-columns: 1fr;
+  }
+
+  .nav__links {
+    gap: 1rem;
+  }
+
+  .hero {
+    padding: 4rem 1.25rem 5rem;
+  }
+}
+
+/* Respeta la preferencia de "menos movimiento" del usuario */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
